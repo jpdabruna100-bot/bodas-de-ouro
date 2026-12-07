@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF7F0;
+  --color-ivory: #FFFDF8;
+  --color-gold: #D4AF37;
+  --color-gold-dark: #B8860B;
+  --color-gold-deep: #9B7419;
+  --color-espresso: #4A3B22;
+  --color-espresso-muted: #766345;
+
+  --font-serif-display: "Playfair Display", Georgia, serif;
+  --font-serif-body: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FAF7F0;
+    color: #4A3B22;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #FAF7F0;
+  }
+}
+
+.gold-foil-text {
+  background: linear-gradient(
+    135deg,
+    #8B6508 0%,
+    #C59B27 28%,
+    #E6C667 50%,
+    #B8860B 72%,
+    #7D5A09 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-foil-bar {
+  background: linear-gradient(
+    180deg,
+    #B8860B 0%,
+    #E9CC70 25%,
+    #B8860B 52%,
+    #F3DC8B 78%,
+    #9B7210 100%
+  );
+}
+
+.gold-button {
+  background: linear-gradient(135deg, #C79E2B 0%, #B8860B 50%, #9E720A 100%);
+  box-shadow:
+    0 8px 22px -6px rgba(184, 134, 11, 0.45),
+    inset 0 1px 0 rgba(255, 248, 220, 0.45);
+}
+
+.gold-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #D4AF37 0%, #C08E12 50%, #A97A0C 100%);
+  box-shadow:
+    0 12px 26px -6px rgba(184, 134, 11, 0.55),
+    inset 0 1px 0 rgba(255, 248, 220, 0.6);
+}
+
+.ivory-card {
+  background: linear-gradient(180deg, #FFFEFA 0%, #FFFBF2 100%);
+  box-shadow:
+    0 20px 50px -24px rgba(74, 59, 34, 0.16),
+    0 4px 16px -6px rgba(184, 134, 11, 0.1);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
